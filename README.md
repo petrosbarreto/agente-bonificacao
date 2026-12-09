@@ -2,6 +2,8 @@
 
 Um agente de IA **com carteira** que lê as vendas do dia, confere quais vieram de indicação, calcula o bônus de quem indicou e **paga sozinho em USDC** na rede de teste Base Sepolia. Os limites de gasto ficam **na carteira, em código**, e não no prompt.
 
+**Experimente no navegador:** https://agente-bonificacao.vercel.app
+
 Demo da palestra *Agentes de IA com carteira: quando o software passa a transacionar sozinho* — Web3 PE, 3ª Edição (UNIFG).
 
 ## Como funciona
