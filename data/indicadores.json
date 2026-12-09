@@ -1,0 +1,6 @@
+[
+  { "id": "IND-01", "nome": "Bruno Lima", "email": "bruno@exemplo.com", "status": "ativo", "carteira": "0x96a6a7CEc270E96b13665FF8c1a20e13B96C7F29" },
+  { "id": "IND-02", "nome": "Carla Souza", "email": "carla@exemplo.com", "status": "ativo", "carteira": "0xED7C38cAAF3D6d1cF4535BF6806fD0dCB486B1C2" },
+  { "id": "IND-03", "nome": "Davi Rocha", "email": "davi@exemplo.com", "status": "suspenso", "carteira": "0xE7ffF728Aaec517DDC449eE399c565FA2b108f34" },
+  { "id": "IND-04", "nome": "Elisa Martins", "email": "elisa@exemplo.com", "status": "ativo", "carteira": "0xf708EA95CcDAFEf7e5d9097399d15a8F4Ac5b018" }
+]

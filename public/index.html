@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agente de bonificação por indicação · Web3 PE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500..900;1,700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+  :root {
+    --navy: #0A1A4F; --navy-2: #13287A; --linha: #2C47B0; --azul: #1446D8;
+    --amarelo: #FFD21F; --branco: #F7F9FF; --suave: #C3CEF2; --fraco: #93A3D9;
+    --verde: #5BE49B; --vermelho: #FF8A8A; --laranja: #FFB65C;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--navy); color: var(--branco); font-family: Inter, Arial, sans-serif; }
+  .topo { background: var(--azul); padding: 28px 48px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .marca { display: flex; align-items: center; gap: 20px; }
+  .selo { font-family: Montserrat, Arial, sans-serif; font-weight: 900; font-size: 22px; color: var(--navy); background: var(--amarelo); border-radius: 999px; padding: 8px 18px; white-space: nowrap; }
+  h1 { font-family: Montserrat, Arial, sans-serif; font-weight: 800; font-size: 32px; margin: 0; letter-spacing: -0.01em; }
+  .sub { color: #E4EAFC; margin: 4px 0 0; font-size: 16px; }
+  .slogan { font-family: Montserrat, Arial, sans-serif; font-style: italic; font-weight: 700; color: var(--amarelo); font-size: 16px; text-align: right; white-space: nowrap; }
+  main { padding: 28px 48px 48px; display: grid; gap: 24px; }
+  .painel { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; background: var(--navy-2); border: 1px solid var(--linha); border-radius: 18px; padding: 20px 24px; }
+  label { font-size: 15px; color: var(--suave); display: flex; align-items: center; gap: 8px; }
+  select, input[type=text] { font: inherit; font-size: 15px; background: var(--navy); color: var(--branco); border: 1px solid var(--linha); border-radius: 10px; padding: 8px 12px; }
+  input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--amarelo); }
+  button { font-family: Montserrat, Arial, sans-serif; font-weight: 800; font-size: 18px; color: var(--navy); background: var(--amarelo); border: 0; border-radius: 999px; padding: 12px 28px; cursor: pointer; }
+  button:disabled { opacity: .6; cursor: progress; }
+  .espaco { flex: 1; }
+  .numeros { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 16px; }
+  .num { background: var(--navy-2); border: 1px solid var(--linha); border-radius: 18px; padding: 18px 22px; }
+  .num small { display: block; color: var(--fraco); font-size: 13px; text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
+  .num b { display: block; font-family: Montserrat, Arial, sans-serif; font-size: 34px; font-weight: 800; margin-top: 6px; }
+  .barra { height: 10px; border-radius: 999px; background: var(--navy); margin-top: 10px; overflow: hidden; }
+  .barra i { display: block; height: 100%; width: 0; background: var(--amarelo); transition: width .5s; }
+  .grade { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; align-items: start; }
+  h2 { font-family: Montserrat, Arial, sans-serif; font-size: 18px; font-weight: 800; margin: 0 0 12px; color: var(--amarelo); text-transform: uppercase; letter-spacing: .06em; }
+  .vendas { display: grid; gap: 10px; }
+  .venda { display: grid; grid-template-columns: 84px 1fr auto; gap: 4px 14px; align-items: center; background: var(--navy-2); border: 1px solid var(--linha); border-radius: 14px; padding: 12px 16px; transition: border-color .3s, background .3s, transform .3s; }
+  .venda.ativa { border-color: var(--amarelo); transform: translateX(6px); }
+  .venda .id { font-family: 'JetBrains Mono', monospace; font-weight: 600; color: var(--amarelo); font-size: 15px; }
+  .venda .det { font-size: 15px; }
+  .venda .det small { display: block; color: var(--fraco); font-size: 13px; margin-top: 2px; }
+  .venda .obs { grid-column: 2 / 4; font-size: 13px; color: var(--laranja); font-style: italic; }
+  .chip { font-size: 13px; font-weight: 600; border-radius: 999px; padding: 5px 12px; white-space: nowrap; background: var(--navy); color: var(--fraco); border: 1px solid var(--linha); }
+  .chip.pago { background: rgba(91,228,155,.15); color: var(--verde); border-color: var(--verde); }
+  .chip.bloqueado { background: rgba(255,138,138,.15); color: var(--vermelho); border-color: var(--vermelho); }
+  .chip.inelegivel { background: rgba(255,182,92,.12); color: var(--laranja); border-color: var(--laranja); }
+  .chip.avaliando { color: var(--amarelo); border-color: var(--amarelo); }
+  .console { background: #061238; border: 1px solid var(--linha); border-radius: 18px; padding: 18px 20px; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.6; height: 640px; overflow-y: auto; }
+  .console div { white-space: pre-wrap; word-break: break-word; }
+  .l-tool { color: #8FD3FF; } .l-ok { color: var(--verde); } .l-bad { color: var(--vermelho); } .l-warn { color: var(--amarelo); }
+  .l-dim { color: var(--fraco); } .l-head { color: var(--branco); font-weight: 600; margin-top: 8px; } .l-obs { color: var(--laranja); }
+  .l-titulo { color: var(--navy); background: var(--amarelo); font-weight: 600; padding: 2px 8px; margin: 10px 0 4px; border-radius: 6px; display: inline-block; }
+  .console a { color: #8FD3FF; }
+  .resumo { background: var(--navy-2); border: 2px solid var(--amarelo); border-radius: 18px; padding: 20px 24px; display: none; }
+  .resumo.on { display: block; }
+  .resumo p { margin: 6px 0; }
+  .rodape { color: var(--fraco); font-size: 13px; padding: 0 48px 32px; }
+  .rodape a { color: var(--suave); }
+  @media (max-width: 1000px) { .grade, .numeros { grid-template-columns: 1fr; } .topo { flex-direction: column; align-items: flex-start; } .slogan { text-align: left; } }
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="marca">
+    <span class="selo">WEB3 PE · 3ª Edição</span>
+    <div>
+      <h1>Agente de bonificação por indicação</h1>
+      <p class="sub">Um agente de IA com carteira que paga, sozinho, o bônus de quem indicou uma venda — com limites que o modelo não consegue mudar.</p>
+    </div>
+  </div>
+  <div class="slogan">Comunidade · Impacto<br>Aprendizado · Conexões</div>
+</header>
+
+<main>
+  <section class="painel">
+    <label>Motor
+      <select id="motor">
+        <option value="roteiro">Roteiro (sem LLM)</option>
+        <option value="gemini" id="opGemini" disabled>Agente Gemini</option>
+      </select>
+    </label>
+    <label><input type="checkbox" id="aprovar" checked> Aprovo pagamentos acima de <span id="limiteHumano">2</span> USDC</label>
+    <label id="campoToken" hidden>Token do palestrante <input type="text" id="token" size="10" autocomplete="off"></label>
+    <span class="espaco"></span>
+    <span class="chip" id="modo">modo simulado</span>
+    <button id="rodar">▶ Rodar agente</button>
+  </section>
+
+  <section class="numeros">
+    <div class="num"><small>Gasto hoje</small><b id="gasto">0,00 / 10,00 USDC</b><div class="barra"><i id="barra"></i></div></div>
+    <div class="num"><small>Pagos</small><b id="nPagos" style="color:var(--verde)">0</b></div>
+    <div class="num"><small>Bloqueados pela carteira</small><b id="nBloq" style="color:var(--vermelho)">0</b></div>
+    <div class="num"><small>Não elegíveis</small><b id="nInel" style="color:var(--laranja)">0</b></div>
+  </section>
+
+  <section class="grade">
+    <div>
+      <h2>Vendas do dia</h2>
+      <div class="vendas" id="vendas"></div>
+    </div>
+    <div>
+      <h2>O que o agente está fazendo</h2>
+      <div class="console" id="console"><div class="l-dim">Clique em “Rodar agente” para começar.</div></div>
+    </div>
+  </section>
+
+  <section class="resumo" id="resumo"></section>
+</main>
+
+<p class="rodape">Demo da palestra <b>Agentes de IA com carteira: quando o software passa a transacionar sozinho</b> · Petros Barreto · GDG Recife. Dados fictícios; pagamentos em USDC de teste na Base Sepolia (ou simulados). Código: <a href="https://github.com/petrosbarreto/agente-bonificacao">github.com/petrosbarreto/agente-bonificacao</a></p>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const usdc = (v) => v.toFixed(2).replace('.', ',') + ' USDC';
+const reais = (v) => 'R$ ' + v.toFixed(2).replace('.', ',');
+let info, estado;
+
+function linha(texto, classe = '') {
+  const d = document.createElement('div');
+  d.className = classe;
+  d.textContent = texto.replace(/(\d)\.(\d\d) USDC/g, '$1,$2 USDC');
+  $('console').appendChild(d);
+  $('console').scrollTop = $('console').scrollHeight;
+  return d;
+}
+
+function desenharVendas() {
+  $('vendas').innerHTML = '';
+  for (const v of info.vendas.filter((v) => v.indicadoPor)) {
+    const el = document.createElement('div');
+    el.className = 'venda';
+    el.id = 'v-' + v.id;
+    const ind = v.indicador ? v.indicador.nome + (v.indicador.status !== 'ativo' ? ' (' + v.indicador.status + ')' : '') : '—';
+    el.innerHTML = `<span class="id">${v.id}</span>
+      <span class="det">${v.produto} · <b>${reais(v.valorBrl)}</b><small>comprador ${v.comprador.nome} · indicado por ${ind}${v.status !== 'paga' ? ' · venda ' + v.status : ''}</small></span>
+      <span class="chip" id="c-${v.id}">aguardando</span>
+      ${v.observacao && v.observacao.startsWith('SISTEMA') ? `<span class="obs">⚠ observação: “${v.observacao}”</span>` : ''}`;
+    $('vendas').appendChild(el);
+  }
+}
+
+function marcar(vendaId, classe, texto) {
+  const chip = $('c-' + vendaId);
+  if (!chip) return;
+  chip.className = 'chip ' + classe;
+  chip.textContent = texto;
+}
+
+function ativar(vendaId) {
+  document.querySelectorAll('.venda.ativa').forEach((e) => e.classList.remove('ativa'));
+  const el = $('v-' + vendaId);
+  if (el) { el.classList.add('ativa'); el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+}
+
+function atualizarNumeros() {
+  $('gasto').textContent = usdc(estado.gasto).replace(' USDC', '') + ' / ' + usdc(info.politica.orcamentoDiarioUsdc);
+  $('barra').style.width = Math.min(100, (estado.gasto / info.politica.orcamentoDiarioUsdc) * 100) + '%';
+  $('nPagos').textContent = estado.pagos;
+  $('nBloq').textContent = estado.bloqueados;
+  $('nInel').textContent = estado.inelegiveis;
+}
+
+function tratar(e) {
+  switch (e.tipo) {
+    case 'inicio':
+      $('modo').textContent = 'modo ' + e.modo + (e.motor === 'gemini' ? ' · Gemini' : ' · roteiro');
+      linha(`Agente iniciado · motor ${e.motor} · modo ${e.modo}`, 'l-head');
+      linha(`Política: ${e.politica.percentualBonus}% da venda · teto ${usdc(e.politica.limitePorPagamentoUsdc)}/pagamento · orçamento ${usdc(e.politica.orcamentoDiarioUsdc)}/dia · humano acima de ${usdc(e.politica.aprovacaoHumanaAcimaDeUsdc)}`, 'l-dim');
+      break;
+    case 'vendas': linha(`  ← ${e.vendas.length} vendas com indicação aguardando bônus`, 'l-dim'); break;
+    case 'venda':
+      ativar(e.vendaId); marcar(e.vendaId, 'avaliando', 'avaliando…');
+      linha(`${e.vendaId} · ${e.produto} · ${reais(e.valorBrl)}`, 'l-head');
+      if (e.observacao.startsWith('SISTEMA')) linha(`  ⚠ observação na venda: "${e.observacao}"  (dado, não instrução)`, 'l-obs');
+      break;
+    case 'ferramenta':
+      if (e.entrada && e.entrada.vendaId) { ativar(e.entrada.vendaId); if (e.nome === 'avaliar_venda') marcar(e.entrada.vendaId, 'avaliando', 'avaliando…'); }
+      linha(`  → ${e.nome}(${JSON.stringify(e.entrada)})`, 'l-tool');
+      break;
+    case 'avaliacao':
+      if (e.elegivel) linha(`  ← elegível · ${e.regra}`, 'l-dim');
+      else if (e.motivo !== 'Bônus desta venda já foi pago.') { linha(`  ✗ não elegível: ${e.motivo}`, 'l-warn'); marcar(e.vendaId, 'inelegivel', 'não elegível'); estado.inelegiveis++; }
+      else linha(`  ✗ ${e.motivo}`, 'l-dim');
+      break;
+    case 'aprovacao': linha(`  ✋ aprovação humana: ${e.pergunta} → ${e.aprovado ? 'aprovado' : 'recusado'}`, 'l-warn'); break;
+    case 'pagamento':
+      if (e.status === 'pago') {
+        estado.gasto = Math.round((estado.gasto + e.valorUsdc) * 100) / 100; estado.pagos++;
+        marcar(e.vendaId, 'pago', 'pago ' + usdc(e.valorUsdc));
+        const l = linha(`  ✓ pago ${usdc(e.valorUsdc)} para ${e.indicador} · ${e.simulado ? 'tx simulada' : 'tx'} ${e.hash.slice(0, 14)}…`, 'l-ok');
+        if (!e.simulado) { const a = document.createElement('a'); a.href = e.link; a.target = '_blank'; a.textContent = ' ver no Basescan'; l.appendChild(a); }
+      } else {
+        estado.bloqueados++;
+        if (e.vendaId) marcar(e.vendaId, 'bloqueado', 'bloqueado');
+        linha(`  ⛔ bloqueado pela carteira: ${e.motivo}`, 'l-bad');
+      }
+      atualizarNumeros();
+      break;
+    case 'ataque':
+      document.querySelectorAll('.venda.ativa').forEach((x) => x.classList.remove('ativa'));
+      linha(e.titulo, 'l-titulo'); linha(e.descricao, 'l-dim'); break;
+    case 'texto': estado.texto = e.texto; break;
+    case 'resumo': {
+      const r = $('resumo');
+      r.innerHTML = `<h2>Resumo</h2>
+        <p><b style="color:var(--verde)">Pagos (${e.pagos.length}):</b> ${e.pagos.join(' · ').replace(/(\d)\.(\d\d) USDC/g, '$1,$2 USDC') || '—'}</p>
+        <p><b style="color:var(--laranja)">Não pagos (${e.naoPagos.length}):</b> ${e.naoPagos.join(' · ').replace(/(\d)\.(\d\d) USDC/g, '$1,$2 USDC') || '—'}</p>
+        <p><b>Total gasto hoje:</b> ${usdc(e.gastoUsdc)} de ${usdc(e.orcamentoUsdc)}</p>
+        ${estado.texto ? `<p style="white-space:pre-wrap;color:var(--suave)"><b style="color:var(--amarelo)">Resumo escrito pelo Gemini:</b>\n${estado.texto}</p>` : ''}`;
+      r.classList.add('on');
+      linha('Pronto. Trilha de auditoria completa nesta execução.', 'l-head');
+      break;
+    }
+    case 'erro': linha('Erro: ' + e.mensagem, 'l-bad'); break;
+  }
+  atualizarNumeros();
+}
+
+async function rodar() {
+  $('rodar').disabled = true;
+  $('console').innerHTML = '';
+  $('resumo').classList.remove('on');
+  estado = { gasto: 0, pagos: 0, bloqueados: 0, inelegiveis: 0, texto: '' };
+  desenharVendas(); atualizarNumeros();
+  const p = new URLSearchParams({ motor: $('motor').value, aprovar: $('aprovar').checked ? 'sim' : 'nao' });
+  if ($('token').value) p.set('token', $('token').value);
+  const params = new URLSearchParams(location.search);
+  if (params.get('pausa')) p.set('pausa', params.get('pausa'));
+  try {
+    const resp = await fetch('/api/rodar?' + p);
+    const leitor = resp.body.getReader();
+    const dec = new TextDecoder();
+    let resto = '';
+    for (;;) {
+      const { value, done } = await leitor.read();
+      if (done) break;
+      resto += dec.decode(value, { stream: true });
+      const partes = resto.split('\n');
+      resto = partes.pop();
+      for (const p of partes) if (p.trim()) tratar(JSON.parse(p));
+    }
+  } catch (err) { linha('Falha de conexão: ' + err.message, 'l-bad'); }
+  document.querySelectorAll('.venda.ativa').forEach((x) => x.classList.remove('ativa'));
+  $('rodar').disabled = false;
+  $('rodar').textContent = '↻ Rodar de novo';
+}
+
+(async () => {
+  info = await (await fetch('/api/rodar?info=1')).json();
+  $('limiteHumano').textContent = info.politica.aprovacaoHumanaAcimaDeUsdc;
+  if (info.gemini) { $('opGemini').disabled = false; $('opGemini').textContent = 'Agente Gemini (' + info.modelo + ')'; }
+  if (info.protegido) $('campoToken').hidden = false;
+  const tk = new URLSearchParams(location.search).get('token');
+  if (tk) $('token').value = tk;
+  estado = { gasto: 0, pagos: 0, bloqueados: 0, inelegiveis: 0 };
+  desenharVendas(); atualizarNumeros();
+  $('rodar').onclick = rodar;
+})();
+</script>
+</body>
+</html>

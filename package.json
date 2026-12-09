@@ -1,0 +1,33 @@
+{
+  "name": "agente-bonificacao",
+  "version": "1.0.0",
+  "description": "Agente de IA com carteira que paga bônus por indicação (USDC na Base Sepolia)",
+  "scripts": {
+    "setup": "tsx src/setup.ts",
+    "demo": "tsx src/roteiro.ts",
+    "agente": "tsx src/agente.ts",
+    "web": "tsx src/web/servidor-local.ts",
+    "saldo": "tsx src/saldo.ts",
+    "resetar": "tsx src/resetar.ts",
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc",
+    "test": "tsx test/agente-mock.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/google": "^4.0.136",
+    "ai": "^7.1.3",
+    "dotenv": "^18.0.10",
+    "viem": "^2.58.10",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}
